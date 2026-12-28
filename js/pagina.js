@@ -12,7 +12,7 @@ const RL = {};
   RL.mueve = (filas, cambio, ms = 480) => { const antes = new Map(filas.map((f) => [f, f.getBoundingClientRect().top])); cambio(); if (quieto) return; let k = 0; for (const [f, a] of antes) { const y = a - f.getBoundingClientRect().top; if (f.isConnected && Math.abs(y) > 1) f.animate([{ transform: `translateY(${y}px)` }, { transform: 'none' }], { duration: ms, delay: k++ * 24, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'backwards' }); } };
 
   /* ---------- entradas ---------- */
-  $$('.pru-cabeza>*,.pru-indice button,.pru-mesa,.otros-cabeza>*,.ot-lista,.hab-cabeza>*,.hab-lista,.hab-uso,.enc-pide>*,.enc-sale,.experiencia>h2,.puesto figure,.puesto>div>*,.for-cabeza,.idiomas li,.carrera,.con-texto>*,.contacto form>*,.pie-nombre,.pie-fila>*,html:not(.con-escena) .fija').forEach((e) => { e.classList.add('entra'); e.style.setProperty('--d', Math.min(5, [...e.parentElement.children].indexOf(e)) * 70 + 'ms'); });
+  $$('.pru-cabeza>*,.pru-indice button,.pru-mesa,.otros-cabeza>*,.ot-lista,.hab-cabeza>*,.hab-lista,.hab-uso,.experiencia>h2,.puesto figure,.puesto>div>*,.for-cabeza,.idiomas li,.carrera,.con-texto>*,.contacto form>*,.pie-nombre,.pie-fila>*,html:not(.con-escena) .fija').forEach((e) => { e.classList.add('entra'); e.style.setProperty('--d', Math.min(5, [...e.parentElement.children].indexOf(e)) * 70 + 'ms'); });
   const ve = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vio'); ve.unobserve(e.target); } }), { rootMargin: '0px 0px -7% 0px' }); $$('.entra').forEach((e) => ve.observe(e));
 
   /* ---------- barra ---------- */
@@ -86,13 +86,13 @@ const RL = {};
   if (!quieto) { const f = $$('.puesto figure img,.formacion figure img'); let pide = 0; const mira = () => { pide = 0; f.forEach((i) => { const r = i.parentElement.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return; const t = tope((innerHeight - r.top) / (innerHeight + r.height), 0, 1); i.style.transform = `translate3d(0,${-t * (i.offsetHeight - r.height)}px,0)`; }); }; addEventListener('scroll', () => { pide ||= requestAnimationFrame(mira); }, { passive: true }); mira(); }
 
   /* ---------- contacto ---------- */
-  const forma = $('#forma'), salida = $('#forma-lista'), carta = $('#carta'), QUE = { 'Un puesto de trabajo': 'Te escribo por un puesto de trabajo.', 'Un proyecto': 'Tengo un proyecto y quiero contártelo.', 'Una consulta': 'Tengo una consulta.' }; let motivo = '', conCV = false;
+  const forma = $('#forma'), salida = $('#forma-lista'), carta = $('#carta'), QUE = { 'Un puesto de trabajo': 'Te escribo por un puesto de trabajo.', 'Un proyecto': 'Tengo un proyecto y quiero contártelo.', 'Una consulta': 'Tengo una consulta.' }; let motivo = '';
   $('#f-que').innerHTML = Object.keys(QUE).map((x) => `<button type="button" aria-pressed="false" data-x="${x}">${x}</button>`).join('');
   const val = (n) => forma.elements[n].value.trim();
-  const texto = () => { const n = val('nombre'), e = val('empresa'); return [`Hola, Ramiro.${n ? ` Soy ${n}${e ? `, de ${e}` : ''}.` : ''}`, motivo ? QUE[motivo] : 'Te escribo por…', conCV ? RL.resultado : '', val('mas')].filter(Boolean).join('\n'); };
+  const texto = () => { const n = val('nombre'), e = val('empresa'); return [`Hola, Ramiro.${n ? ` Soy ${n}${e ? `, de ${e}` : ''}.` : ''}`, motivo ? QUE[motivo] : 'Te escribo por…', val('mas')].filter(Boolean).join('\n'); };
   const pinta = () => { carta.textContent = texto(); salida.innerHTML = ''; $$('#f-que button').forEach((b) => b.setAttribute('aria-pressed', String(motivo === b.dataset.x))); };
-  RL.motivo = (m) => { motivo = m; conCV = true; $('#e-que').textContent = ''; pinta(); };
-  $('#f-que').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; motivo = motivo === b.dataset.x ? '' : b.dataset.x; if (motivo !== 'Un puesto de trabajo') conCV = false; $('#e-que').textContent = ''; pinta(); };
+  RL.motivo = (m) => { motivo = m; $('#e-que').textContent = ''; pinta(); };
+  $('#f-que').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; motivo = motivo === b.dataset.x ? '' : b.dataset.x; $('#e-que').textContent = ''; pinta(); };
   const cn = forma.elements.nombre, en = $('#e-nombre'), revisa = () => { const mal = cn.value.trim().length < 2; en.textContent = mal ? 'Escribe tu nombre para saber a quién responder.' : ''; if (mal) { cn.setAttribute('aria-invalid', 'true'); cn.setAttribute('aria-describedby', 'e-nombre'); } else { cn.removeAttribute('aria-invalid'); cn.removeAttribute('aria-describedby'); } return !mal; };
   cn.addEventListener('blur', () => { if (cn.value) revisa(); });
   forma.addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) revisa(); pinta(); });

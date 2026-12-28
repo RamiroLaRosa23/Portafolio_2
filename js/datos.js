@@ -6,9 +6,9 @@ const CONTACTO = {
   linkedin: 'https://www.linkedin.com/in/ramiro-fabian-la-rosa-rosas-66831b313'
 };
 /* Proyectos donde usó cada tecnología, según su CV. El número es el lugar al que lleva el enlace. */
-const PROYECTOS = { academica: 'Gestión Académica', fiscal: 'Plataforma Fiscal', portales: 'Portales de institutos', grade: 'Automatización para GRADE', analizador: 'Analizador de CV con IA', liga: 'Liga Deportiva Villa María', asistencia: 'AsistenciaApp', silferbooks: 'Silferbooks', faresoft: 'Faresoft Solutions' };
-const WEB = ['liga', 'asistencia', 'silferbooks'], INST = ['academica', 'fiscal', 'portales'];
-const PANTALLA = { academica: 'academica', fiscal: 'fiscal', portales: 'portal', grade: 'grade', analizador: 'analizador', liga: 'liga', asistencia: 'asistencia', silferbooks: 'silferbooks', faresoft: 'faresoft' };
+const PROYECTOS = { academica: 'Gestión Académica', fiscal: 'Plataforma Fiscal', portales: 'Portales de institutos', grade: 'Automatización para GRADE', analizador: 'Analizador de CV con IA', silferbooks: 'Silferbooks', faresoft: 'Faresoft Solutions' };
+const WEB = ['silferbooks'], INST = ['academica', 'fiscal', 'portales'];
+const PANTALLA = { academica: 'academica', fiscal: 'fiscal', portales: 'portal', grade: 'grade', analizador: 'analizador', silferbooks: 'silferbooks', faresoft: 'faresoft' };
 /* Cada tecnología: nombre, capa (0 interfaz, 1 lógica, 2 datos) y proyectos donde la usó */
 const HABILIDADES = [
   ['Lenguajes', [['PHP', 1, WEB], ['JavaScript', 0, [...WEB, 'faresoft']], ['Python', 1, ['grade', 'analizador']], ['TypeScript', 0], ['C#', 1]]],
