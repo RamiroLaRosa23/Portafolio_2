@@ -83,7 +83,7 @@ const RL = {};
   tabs.forEach((t, i) => { t.onclick = () => { elige(i); if (chico.matches) $('.pru-mesa').scrollIntoView({ behavior: quieto ? 'instant' : 'smooth', block: 'start' }); }; t.onkeydown = (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); elige((i + d + tabs.length) % tabs.length, true); } }; });
 
   /* ---------- fotos que se deslizan al bajar ---------- */
-  if (!quieto) { const f = $$('.puesto figure img,.formacion figure img'); let pide = 0; const mira = () => { pide = 0; f.forEach((i) => { const r = i.parentElement.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return; const t = tope((innerHeight - r.top) / (innerHeight + r.height), 0, 1); i.style.transform = `translate3d(0,${-t * (i.offsetHeight - r.height)}px,0)`; }); }; addEventListener('scroll', () => { pide ||= requestAnimationFrame(mira); }, { passive: true }); mira(); }
+  if (!quieto) { const f = $$('.puesto figure img'); let pide = 0; const mira = () => { pide = 0; f.forEach((i) => { const r = i.parentElement.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return; const t = tope((innerHeight - r.top) / (innerHeight + r.height), 0, 1); i.style.transform = `translate3d(0,${-t * (i.offsetHeight - r.height)}px,0)`; }); }; addEventListener('scroll', () => { pide ||= requestAnimationFrame(mira); }, { passive: true }); mira(); }
 
   /* ---------- contacto ---------- */
   const forma = $('#forma'), salida = $('#forma-lista'), carta = $('#carta'), QUE = { 'Un puesto de trabajo': 'Te escribo por un puesto de trabajo.', 'Un proyecto': 'Tengo un proyecto y quiero contártelo.', 'Una consulta': 'Tengo una consulta.' }; let motivo = '';
