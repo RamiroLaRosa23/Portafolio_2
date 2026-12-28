@@ -79,6 +79,7 @@ html:not(.con-escena) .cuadro>*{grid-column:1}html:not(.con-escena) .cuadro>.fij
 .li-fila b{position:absolute;inset-block:0;display:grid;align-items:center;padding:0 1.1rem;font-weight:750;font-stretch:112%;letter-spacing:-.02em;font-size:var(--t-entrada);white-space:nowrap}.li-fila:not(.corto) b{color:var(--tinta)}
 .js .lineas:not(.vio) .li-fila i{transform:scaleX(0)}
 .puesto{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:var(--hueco);align-items:start}.puesto figure{overflow:clip;height:100%;min-height:clamp(20rem,34vw,34rem)}.puesto figure img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.puesto .puesto-logo{display:block;width:auto;height:clamp(3.25rem,5vw,4.5rem);max-width:100%;margin-bottom:1.1rem}
 .puesto h3{font-size:var(--t-titulo);font-stretch:118%;letter-spacing:-.035em;line-height:.98}.puesto .entrada{margin-top:1rem}.puesto .fecha{color:var(--oro);margin:.35rem 0 1.5rem}.puesto p:not([class]){max-width:38em}
 .puesto ul{display:grid;gap:.7rem;margin-top:1.5rem;max-width:40em}.puesto li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.85rem}.puesto li::before{content:"";width:.6rem;height:.6rem;background:var(--oro);margin-top:.5em}
 .al-reves{grid-template-columns:minmax(0,8fr) minmax(0,5fr);align-items:center}.al-reves figure{order:2}
